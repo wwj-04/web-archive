@@ -4,7 +4,7 @@ if(i===8)cuddlePhrase=cuddleLines[cuddleIndex];
 const recorded=playDogVoice(i);
 if(i===8)cuddleIndex=(cuddleIndex+1)%cuddleLines.length;
 reactFace(i);actionProp(i);for(let j=0;j<3;j++){let el=document.createElement('span');el.className='spark';el.textContent=icons[i];el.style.left=(28+j*22)+'%';el.style.top=(48+j*8)+'%';stage.append(el);setTimeout(()=>el.remove(),750)}vibrate(i);if(!recorded)beep(i);ach();sendLive(i)} function actionProp(i){const props={2:'🤏',4:'🪶',5:'💗',6:'🦴',7:'🎾',8:'💕'};if(!props[i])return;const el=document.createElement('span');el.className='actionprop prop'+i;el.textContent=props[i];$('stage').append(el);setTimeout(()=>el.remove(),900)}const cuddleLines=['姐姐 姐姐 摸摸我的小脑袋嘛 我想在你旁边蹭一蹭','姐姐 抱抱我嘛 就抱一小会儿 小狗会乖乖的','姐姐 今天也辛苦啦 让小狗陪你玩一会儿好不好','姐姐 你看看我呀 我的尾巴都摇成小风扇啦','姐姐 可以给我一个摸头奖励吗 小狗已经准备好啦','姐姐 再陪我玩一下嘛 我把软乎乎的耳朵给你摸','姐姐 小狗来啦 给你一个暖暖的抱抱 再送你一颗小爱心','姐姐 你休息的时候 小狗就安安静静地趴在旁边','姐姐 我想蹭蹭你的手心 再眨巴眨巴眼睛','姐姐 快看 小狗今天的撒娇技能又升级啦'];let cuddleIndex=0,cuddlePhrase=cuddleLines[0];const actionVoiceIds=['02','02','03','04','05','06','07','08'];
-const recordedVoiceIds=new Set(["04","05","06","12","13","14","15","16","17","18","19","20","21"]);
+const recordedVoiceIds=new Set(["02","04","05","06","12","13","14","15","16","17","18","19","20","21"]);
 const dogVoice=$('dogVoice');
 let voiceRequest=0;
 
