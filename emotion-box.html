@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17131d">
+<title>姐姐的情绪盒子</title>
+<style>
+:root{color-scheme:dark;--bg:#17131d;--text:#fbf1eb;--muted:#c5b3be;--gold:#e7bda0;--rose:#f3c2c2;--line:#ffffff20;--serif:"Songti SC","Noto Serif CJK SC","SimSun",serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft Yahei",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);overflow-x:hidden}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--rose);outline-offset:4px}button:disabled{cursor:default;opacity:.53}button,a{touch-action:manipulation}a{color:inherit;text-decoration:none}[hidden]{display:none!important}
+.wrap{width:min(1160px,calc(100% - 88px));margin-inline:auto}.top{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);position:relative;z-index:1}.brand{display:inline-flex;align-items:center;gap:12px;font-family:var(--serif);font-size:1.12rem;letter-spacing:.07em}.brand i{display:grid;place-items:center;width:33px;height:33px;border-radius:50%;border:1px solid #e8bb9b65;color:var(--gold);font:1.22rem var(--serif)}.nav{display:flex;gap:9px}.ghost,.action,.pill,.link-button{border:1px solid var(--line);background:#ffffff07;border-radius:999px;padding:9px 16px;min-height:42px;white-space:nowrap;font-size:.9rem;transition:background .2s,border-color .2s,transform .2s}.ghost:hover,.pill:hover,.link-button:hover{background:#fff1;border-color:#e7bda078}.action{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#edc4b4;color:#32202a;border-color:transparent;font-weight:650;padding:11px 21px}.action:hover{background:#ffdac9;transform:translateY(-2px)}.ghost span{color:var(--gold)}.hero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 75% 38%,#412537 0%,#231827 43%,#19151f 75%);overflow:hidden}.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.28;background:radial-gradient(1px 1px at 15% 18%,#fff 85%,transparent),radial-gradient(1px 1px at 81% 40%,#ffd6ad 85%,transparent),radial-gradient(1px 1px at 48% 67%,#ffe3cb 85%,transparent);background-size:173px 199px,239px 167px,281px 207px;mask-image:linear-gradient(#000 60%,transparent)}.hero-inner{min-height:566px;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;padding-block:40px 51px}.hero-copy{position:relative;z-index:1}.eyebrow{color:var(--gold);font-size:.88rem;letter-spacing:.17em;margin:0 0 20px;display:flex;align-items:center;gap:11px}.eyebrow::before{content:"";width:27px;height:1px;background:currentColor;opacity:.65}.hero h1{font:500 clamp(2.7rem,6vw,5.5rem)/1.19 var(--serif);letter-spacing:.05em;margin:0 0 23px}.hero h1 em{font-style:normal;color:#f1c2c1}.intro{color:#dac8d0;margin:0 0 27px;line-height:1.85}.cta-row{display:flex;gap:11px;flex-wrap:wrap}.art{display:grid;justify-items:center;min-width:0;position:relative}.starglobe{display:block;aspect-ratio:1.18;width:100%;max-width:572px;position:relative;background:none;border:0;padding:0;border-radius:50%;cursor:pointer}.starglobe canvas{width:100%;height:100%;display:block;pointer-events:none}.star-caption{display:flex;align-items:center;justify-content:center;gap:12px;color:#e7c6be;font-size:.86rem;letter-spacing:.12em;margin-top:-4px;text-align:center;line-height:1.5;min-height:24px;max-width:90%}.star-caption::before,.star-caption::after{content:"";width:18px;height:1px;background:#dcae9460;flex-shrink:0}.panel{padding-block:58px 64px;border-top:1px solid var(--line);scroll-margin-top:15px}.section-head{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:22px}.section-head h2{font:500 clamp(1.75rem,3.4vw,2.75rem)/1.33 var(--serif);letter-spacing:.055em;margin:0 0 9px}.section-head p{margin:0;color:var(--muted)}.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px}.pill{min-height:40px;color:var(--muted);padding:7px 15px}.pill[aria-pressed="true"]{color:#301d28;background:#e7b8bc;border-color:#e7b8bc;font-weight:650}.mood-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}.mood{--tint:#f0b6bc;min-width:0;min-height:104px;display:grid;align-content:center;text-align:left;justify-items:start;gap:5px;padding:12px 15px;border:1px solid var(--line);border-radius:12px;background:radial-gradient(ellipse at 92% 0%,color-mix(in srgb,var(--tint) 10%,transparent),transparent 80%),#211a27;transition:transform .2s,border-color .2s,background .2s}.mood:hover{transform:translateY(-3px);border-color:var(--tint);background-color:#302332}.mood b{font-size:1rem;font-weight:550}.mood-icon{color:var(--tint);font:1.28rem/1 var(--serif)}.quiet{background:radial-gradient(ellipse at 8% 50%,#38263080,transparent 70%),#1c1722}.tool-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.tool-card{background:#ffffff06;border:1px solid var(--line);border-radius:16px;min-height:151px;text-align:left;padding:20px;display:grid;align-content:start;gap:6px;transition:background .2s,border-color .2s}.tool-card:hover{background:#ebc19c18;border-color:#f6c0b26d}.tool-card i{color:#e8b8a7;font:1.6rem/1.2 var(--serif);height:31px}.tool-card b{font:500 1.22rem/1.4 var(--serif);letter-spacing:.035em}.tool-card small{font-size:.9rem;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:16px;align-items:center;padding-block:23px;color:var(--muted);font-size:.9rem}.foot strong{color:#e7c7bf;font-weight:400}
+dialog{padding:0;border:1px solid #e7bda063;border-radius:22px;color:var(--text);width:min(570px,calc(100% - 24px));max-height:min(86vh,790px);overflow:auto;background:radial-gradient(ellipse at 90% 0%,#4a2d3e 0%,#2c202f 48%,#231c2a 100%);box-shadow:0 30px 125px #07060bc7}dialog::backdrop{background:#100c16c7;backdrop-filter:blur(5px)}.modal-inner{padding:30px 29px 28px}.close{position:absolute;right:13px;top:12px;display:grid;place-items:center;width:43px;height:43px;border-radius:50%;border:1px solid var(--line);background:#281d2bac;font-size:1.45rem;z-index:1}.close:hover{background:#604152}.modal-head{color:var(--gold);font-size:.85rem;letter-spacing:.13em;margin:0 35px 4px 0}.modal-inner h2{font:500 clamp(1.55rem,5vw,2.18rem)/1.3 var(--serif);margin:0 35px 13px 0;letter-spacing:.045em}.modal-inner p{margin:0 0 16px}.muted{color:var(--muted)}.letter{padding:24px 19px;margin:20px 0 15px;border-radius:12px;border:1px solid #e7bda03d;color:#ffece5;background:#140f164a;white-space:pre-line;overflow-wrap:anywhere;font:500 clamp(1rem,3.7vw,1.23rem)/1.95 var(--serif)}.modal-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:17px}.modal-actions button{min-height:43px}.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);border:1px solid #eac4ac66;border-radius:30px;background:#332336;color:#fff3e9;padding:10px 16px;max-width:calc(100% - 25px);z-index:3;text-align:center;box-shadow:0 8px 26px #08050a8c}.stack{display:grid;gap:10px}.entry{border:1px solid var(--line);border-radius:12px;background:#150f1938;padding:13px 14px}.entry b{color:#f4c8b5}.entry p{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0 8px}.entry time{display:block;color:var(--muted);font-size:.85rem}.entry button{margin-top:6px}.area{width:100%;border:1px solid #ffffff33;background:#19121d;color:var(--text);padding:10px 12px;border-radius:10px;min-height:92px;resize:vertical}select{width:100%;border:1px solid #ffffff33;background:#201725;color:var(--text);padding:10px 12px;border-radius:10px;min-height:44px}input[type=range]{width:100%;accent-color:#e9b9bc}.field{display:grid;gap:6px;margin:14px 0}.field span{color:#f0d8d1}.subhead{font:500 1.24rem/1.4 var(--serif);margin:22px 0 11px}.exercise{text-align:center}.breath-track{height:191px;display:grid;place-items:center}.halo{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 42% 34%,#f0b7b95c,#c681ac30 70%);border:1px solid #ebbecba0;box-shadow:0 0 36px #f5a1cf4a;transform:scale(.84);transition:transform 1s ease;color:#fff4ed;font-size:1rem}.breath-track[data-phase="in"] .halo{transform:scale(1.42);transition-duration:4s}.breath-track[data-phase="out"] .halo{transform:scale(.84);transition-duration:6s}.exercise .modal-actions{justify-content:center}.hug-orb{width:138px;height:138px;display:grid;place-items:center;border:1px solid #e6b4a474;border-radius:50%;background:radial-gradient(circle at 31% 24%,#af637b,#68384e 60%,#382132);box-shadow:0 0 45px #ff94a95c;color:#ffebdf;font:4rem var(--serif);margin:26px auto;transition:transform .3s}.hug-orb:hover{transform:scale(1.05)}.hug-orb.pop{animation:pop .65s ease}@keyframes pop{45%{transform:scale(1.2);box-shadow:0 0 72px #f6a1c290}}.released{animation:release .75s ease both}@keyframes release{to{opacity:0;transform:translateY(-22px) scale(.97)}}.quiet .section-head{margin-bottom:23px}
+@media(max-width:940px){.mood-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.hero-inner{min-height:480px}.wrap{width:calc(100% - 56px)}}
+@media(max-width:700px){.hero-inner{grid-template-columns:1fr;min-height:0;padding-block:39px 36px;gap:23px}.hero-copy h1{font-size:clamp(2.6rem,9vw,4.6rem)}.art{max-width:460px;width:100%;justify-self:center}.starglobe{aspect-ratio:1.27}.mood-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding-block:41px}.wrap{width:calc(100% - 40px)}}
+@media(max-width:410px){.top{height:63px;gap:7px}.brand{font-size:.96rem;gap:7px;letter-spacing:.025em}.brand i{width:26px;height:26px;font-size:1rem}.nav{gap:5px}.nav .ghost{padding:6px 8px;font-size:.82rem;min-height:37px}.mood-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mood{min-height:78px;padding:9px 10px}.tool-card{padding:14px;min-height:126px}.wrap{width:calc(100% - 32px)}.modal-inner{padding:25px 17px 21px}.foot{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+<header class="wrap top">
+<a class="brand" href="#" aria-label="姐姐的情绪盒子 首页"><i aria-hidden="true">✧</i><span>姐姐的情绪盒子</span></a>
+<nav class="nav" aria-label="盒子设置">
+<button class="ghost" id="sound" aria-pressed="false">声音关</button>
+<button class="ghost" id="saved">收藏 <span id="saved-count">0</span></button>
+</nav>
+</header>
+<div class="wrap hero-inner">
+<div class="hero-copy">
+<p class="eyebrow">写给每一种心情的姐姐</p>
+<h1>姐姐的<br><em>情绪盒子</em></h1>
+<p class="intro">开心就来跟我分享<br>难过的话 就来我这里坐一会儿</p>
+<div class="cta-row"><a href="#moods" class="action">选一个心情</a><button id="random" class="ghost">随机拆封</button></div>
+</div>
+<div class="art">
+<button class="starglobe" id="light" aria-label="点亮一颗星星"><canvas id="sky" aria-hidden="true"></canvas></button>
+<div id="star-caption" class="star-caption" aria-live="polite">碰一下  留一颗星</div>
+</div>
+</div>
+</div>
+<section class="panel" id="moods" aria-labelledby="moods-title">
+<div class="wrap">
+<header class="section-head"><div><h2 id="moods-title">姐姐现在是什么心情</h2><p>选一个最像此刻的你  我给它留了几张纸条</p></div></header>
+<div class="filters" id="filters" aria-label="按心情筛选"></div>
+<div class="mood-grid" id="mood-grid"></div>
+</div>
+</section>
+<section class="panel quiet" aria-labelledby="quiet-title">
+<div class="wrap">
+<header class="section-head"><div><h2 id="quiet-title">在这里歇一会儿</h2><p>想做什么就点开  只待一会儿也可以</p></div></header>
+<div class="tool-grid">
+<button class="tool-card" id="hug"><i aria-hidden="true">♡</i><b>给姐姐一个抱抱</b><small>点一下 抱抱就送到</small></button>
+<button class="tool-card" id="breathe"><i aria-hidden="true">◉</i><b>一起慢慢呼吸</b><small>跟着月光做三轮呼吸</small></button>
+<button class="tool-card" id="release"><i aria-hidden="true">✦</i><b>放下一件烦恼</b><small>写给自己看  然后把它放走</small></button>
+<button class="tool-card" id="journal"><i aria-hidden="true">▤</i><b>心情日记</b><small>记下今天  回头慢慢看</small></button>
+</div>
+</div>
+</section>
+</main>
+<footer class="wrap foot"><strong>开心的你  安静的你  我都喜欢</strong><span>给姐姐 ♡</span></footer>
+<dialog id="modal" aria-labelledby="modal-title"><button class="close" id="close" aria-label="关闭" autofocus>×</button><div id="modal-inner" class="modal-inner"></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<audio id="welcomeAudio" preload="none" playsinline src="data:audio/mp4;base64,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"></audio>
+<audio id="selectionAudio" preload="none" playsinline src="data:audio/mp4;base64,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"></audio>
+<script>
+'use strict';
+const originalMoods = [
+['开心','HAPPY','#efc7c8','⌣',[
+'姐姐的快乐我收到啦\n已经偷偷跟着你笑了好久\n今天这么可爱的你\n值得再多一件开心的小事',
+'想把你今天的笑装进口袋\n等下次见面的时候\n再原封不动地还给你\n还要额外附赠一个抱抱',
+'开心就大大方方地开心\n喜欢就认认真真地喜欢\n你不用收着自己的光\n我最爱看你亮晶晶的样子',
+'今天有什么好事呀\n想听姐姐从头到尾讲一遍\n小事也可以\n你的分享在我这里永远有位置',
+'这张纸条没有别的任务\n就是想告诉你\n看到你开心\n我真的会觉得今天很好']],
+['伤心','SAD','#c9d6dc','︵',[
+'姐姐 先不急着把眼泪收回去\n难过的时候可以不懂事\n不用为了让我放心装作没关系\n我想陪着的也包括现在的你',
+'今天的事情可能真的很难过\n我不催你想开\n你可以慢慢讲 也可以什么都不说\n先把这个抱抱收好',
+'如果快乐暂时没有来\n我们就先把今天过得轻一点\n喝点水 吃一点喜欢的东西\n剩下的等你有力气再说',
+'姐姐不用立刻好起来\n也不用把难过解释得很合理\n你现在的感受\n本来就值得被认真听见',
+'好想隔着屏幕摸摸你的头\n告诉你今天已经辛苦了\n有些话说不出口也没关系\n我会把声音放轻一点陪你']],
+['生气','ANGRY','#eab8ad','﹏',[
+'姐姐先气着\n我把小板凳搬过来了\n你想吐槽我就认真听\n等你说完再给你递一杯水',
+'不用急着当一个脾气很好的人\n不舒服的事情可以说不\n你的边界\n值得被好好对待',
+'现在先不用决定什么\n给自己一点缓冲的时间\n等这口气顺下来\n再按姐姐自己的想法处理',
+'想象我递给你一个小枕头\n可以捏 可以揉 可以抱\n先照顾一下气鼓鼓的自己\n你不用一个人把情绪咽下去',
+'这张纸条是姐姐的暂停键\n先离让你生气的事远一点\n去吹吹风 或者洗洗脸\n等你想说了我再听']],
+['疲惫','TIRED','#d6cfba','－',[
+'姐姐 今天先到这里好不好\n没做完的事情可以明天继续\n你不是靠一直撑着\n才值得被喜欢的',
+'今天已经做了好多事了\n连坚持到现在也算\n把肩膀放松一点\n允许自己安安静静地休息',
+'给姐姐盖一条想象中的小毯子\n把消息和任务都放远一点\n这几分钟只归你\n不用拿来做任何有用的事情',
+'电量不足的时候就充电\n不用责怪自己跑得不够快\n姐姐也不是永动机\n累了当然可以停下来',
+'如果今天只能做一件事\n就把自己照顾好\n吃点东西 好好睡一觉\n其他事情慢慢来']],
+['烦躁','RESTLESS','#d5c5d8','﹏',[
+'心里乱糟糟的时候\n不用把每一个念头都理清楚\n先把手机放下两分钟\n我在纸条里等你回来',
+'今天的世界有点吵吧\n那就给自己留一小块安静\n不回复 不解释 也不赶路\n先照顾姐姐的心情',
+'想不明白的事先放一边\n像把打结的耳机轻轻放下\n我们不跟自己较劲\n过一会儿再慢慢解',
+'姐姐可以有不想被打扰的时候\n不必一直温柔地回应所有人\n给自己一点空间\n也算是在好好生活',
+'先试着松开握紧的手\n肩膀也放下来一点\n不用立刻变得平静\n只要让现在舒服一点就好']],
+['想我','MISS YOU','#efbdc9','⌣',[
+'被我发现了\n姐姐是不是偷偷想我了\n巧了 我也在想你\n这次就算我们同时心动',
+'这是一张可以反复使用的想念兑换券\n兑换内容是\n我也想你\n而且比这一张纸条能装下的还多',
+'如果想念能顺着网线跑过去\n姐姐现在应该已经\n被我轻轻抱了好几下\n还有一下留给下次见面',
+'今天也有很多小事想讲给你听\n但最想说的那一句\n从早上攒到了现在\n姐姐 我好想你',
+'想我的时候就来拆一张\n虽然纸条不会自己跑到你身边\n但每一个字\n都是我向你靠近了一点点']],
+['无语','SPEECHLESS','#c7d2c0','－',[
+'这位姐姐已经不想说话了\n收到\n现在为你提供安静陪伴服务\n以及一个懂你的眼神',
+'有些事确实让人只想沉默\n那就先不浪费口水了\n把力气留给喜欢的东西\n比如好吃的 或者我',
+'给姐姐递一杯空气奶茶\n顺便一起发一会儿呆\n今天的离谱额度已用完\n接下来请安排一点好事',
+'不知道怎么评价就不评价\n不想接的话也可以不接\n姐姐的时间很珍贵\n留一点给让你舒服的人',
+'此处省略一万句吐槽\n但没有省略给姐姐的抱抱\n先缓一口气\n我们去做点别的']],
+['焦虑','ANXIOUS','#e2d0a7','﹏',[
+'姐姐 先回到这一分钟\n感觉一下脚踩着地面的样子\n眼前只做一件很小的事就好\n不用现在就走完整条路',
+'还没发生的事情\n今天先不用全部扛起来\n把能做的那一步写下来\n完成一点点也算在往前走',
+'你不用每次都做得很好\n也不用提前准备好所有答案\n允许事情慢一点\n也允许自己边走边学',
+'如果脑子里有好多声音\n就先喝口水 看看窗外\n让自己歇一会儿\n等有力气了再处理下一件',
+'我知道你很在意结果\n也看见你已经在努力了\n今天给自己留一点余地\n你不需要靠完美换来喜欢']],
+['委屈','HURT','#dac5dc','︵',[
+'姐姐 这次先不说没关系\n明明有点难过就可以承认\n你不用把每一份委屈\n都替别人找好理由',
+'想听你讲讲发生了什么\n不用整理好语言再来\n说得乱一点也没关系\n我会认真听完',
+'有些话听着就是会疼\n你不是太敏感\n先抱抱难受的自己\n再决定要不要把感受说出来',
+'姐姐已经很努力地顾着别人了\n现在也分一点温柔给自己\n你想被理解的心情\n一点都不过分',
+'这张纸条先替我抱住你\n不是让你立刻不难过\n只是想让你知道\n你的感受在我这里很重要']],
+['害怕','SCARED','#c6ccd9','o',[
+'姐姐 害怕也可以慢慢来\n先看看身边让你安心的东西\n把脚步放小一点\n不必逼自己一下子勇敢',
+'如果前面看起来有点黑\n就先只走眼前这一小步\n也可以找信任的人陪着\n开口求助本来就很勇敢',
+'给你一盏纸条做的小夜灯\n不要求你立刻不害怕\n只是想在这一刻\n给你一点有人惦记的感觉',
+'不确定的时候可以先停下来\n看看自己需要什么\n一杯水 一点光 或者一个电话\n先让自己安心一点',
+'姐姐不用表现得无所不能\n害怕的时候也还是很可爱\n能说出来就已经很好\n我们一小步一小步地来']],
+['认真','FOCUSED','#d0d5c2','－',[
+'认真起来的姐姐真的很迷人\n这张纸条只是路过夸你一下\n你继续发光\n我在旁边悄悄给你加油',
+'现在开启姐姐的专注时间\n一次只做眼前这一件事\n做一会儿记得歇一歇\n我等你忙完再来讨抱抱',
+'好喜欢你用心做事的样子\n结果先放在后面\n你正在认真付出的这一刻\n已经很值得被看见',
+'给姐姐偷偷加一格能量\n顺便提醒你喝口水\n任务很重要\n正在努力的你也一样重要',
+'今天的小目标是什么呀\n把它拆成一个个小步骤\n完成一个就给自己打个勾\n我已经在心里为你鼓掌了']],
+['emo','A LITTLE BLUE','#c9c6d8','︵',[
+'今晚不想积极也没关系\n不用给自己安排一场逆袭\n找首喜欢的歌听听\n让这一刻慢慢过去',
+'有时候也没有发生什么\n就是突然不太开心\n不用急着找出一个原因\n先对现在的自己温柔一点',
+'如果今晚的心情是阴天\n我就陪你在屋檐下坐一会儿\n不催太阳出来\n也不催姐姐笑起来',
+'别在很晚的时候为难自己\n许多问题可以明天再想\n先把灯调暗一点\n让今天到这里就好',
+'给姐姐留一个安静的小角落\n没有必须振作的任务\n你可以只是待着\n也可以随时来找我说说话']]
+];
+const extras = [
+  ['孤单','低落','☾',['隔着屏幕陪你坐一会儿吧\n你可以给我讲今天最小的一件事\n比如晚饭吃了什么\n我想听','姐姐 如果家里太安静\n可以给自己放一点熟悉的声音\n我也在这个小盒子里给你留了位置','一个人的晚上有时会过得特别慢\n那就挑个喜欢的杯子倒点热水\n先把这一会儿照顾好']],
+  ['失眠','紧绷','☽',['又睡不着啦\n那就先把屏幕调暗\n我把这些话写短一点\n免得姐姐越读越清醒','如果还没困 就先躺舒服一点\n今天剩下的事交给明天的你\n我在这里跟姐姐说声晚安','今天可以到此为止了\n被子拉上来一点\n脑海里那个还在开会的小人也可以下班了']],
+  ['吃醋','想靠近','♡',['姐姐这句「我有点吃醋」\n在我这儿是可以直接说出口的\n我会听你讲讲是哪一刻让你心里酸了一下','给姐姐递一杯甜的\n然后等你慢慢跟我说\n如果只是想讨个抱抱 也可以','你想要我多留意你的心情\n可以直接告诉我\n我会记住你在意的那件小事']],
+  ['心动','亮晶晶','✧',['姐姐怎么还在这里偷偷心动\n来 让我看看是因为什么\n如果是因为我 借我高兴一会儿','今天让我存一下这件好事\n下次见你我想当面再问一遍\n你当时到底笑得有多明显','心动的那一秒值得留给自己\n不用急着想以后\n现在就把嘴角放任一下吧']],
+  ['想被夸','亮晶晶','✷',['夸夸姐姐\n我喜欢你认认真真做一件事的时候\n眼睛会先亮起来','姐姐有种很可爱的认真\n连自己说「我随便试试」的时候\n都会偷偷很用心','今天的专属夸奖是\n姐姐有自己的节奏\n这点我一直很喜欢']],
+  ['很有成就感','亮晶晶','✹',['做到了就要好好庆祝\n给自己拍张照片或者买杯喜欢的饮料\n今天这件事值得记下来','如果能在你旁边\n我现在就想鼓掌\n然后听姐姐从最开始的地方讲起','你下的功夫终于有了回音\n今天先好好享受这份开心\n明天的目标明天再定']],
+  ['平静','想歇会儿','◌',['今天听起来是个可以慢慢过的日子\n那就把剩下的时间也留一点给自己\n不用给安静安排节目','我想和姐姐散一个没有目的地的步\n走累了在路边坐一会儿\n这种普通的时刻我也会记很久','平平常常也挺好\n今天吃到一口好吃的东西\n或者回家时风刚好舒服 都值得记下来']],
+  ['纠结','紧绷','◇',['可以先问自己「我现在更想要什么」\n把答案写下来\n写完也可以放一晚再决定','要是选项都各有麻烦\n就先挑一个这几天能轻松试试的\n试完之后姐姐仍然可以改主意','这会儿想累了就先把它合上\n出去走一圈 或者去洗个澡\n回来的时候也许就知道先做哪一步了']],
+  ['自我怀疑','低落','✧',['姐姐 你还记得上次那件你以为做不到的事吗\n当时你也是一点一点摸过去的\n可以给现在的自己留同样的耐心','你要是在心里给自己打了个很低的分\n我想问问你\n今天有哪一步 其实已经挺不容易了','先把今天确实做过的一件事写下来\n再去吃点喜欢的东西\n剩下的评价可以晚一点做']],
+  ['失落','低落','☁',['期待过的东西落空当然会失落\n你想抱怨的话我听着\n如果懒得讲 也可以一起发会儿呆','这件事对你有多重要\n姐姐自己最清楚\n今天可以给自己留一点失落的时间','如果今天只能做点很小的事\n那就换上舒服的衣服 去吃顿饭\n我想先把姐姐照顾好']],
+  ['想撒娇','想靠近','♡',['申请撒娇通过\n姐姐可以用你最黏人的语气叫我\n我想答应两次','抱抱已经发货\n收件人是今天有点黏人的姐姐\n签收方式是听我说一声 好喜欢你','你再撒一次娇吧\n刚刚那一句我听完想笑\n现在想认真听第二遍']],
+  ['想见面','想靠近','✦',['想跟姐姐当面讲一件小事\n其实也不是什么大事\n就是见到你那一下 我一定会笑','攒了好几个想和你去的地方\n但认真想想\n一起在楼下随便走走也可以','如果现在能见到你\n我大概会先叫一声姐姐\n然后把剩下的话忘掉一半']],
+  ['空空的','想歇会儿','○',['今天的心好像没什么声音\n可以先去窗边站一会儿\n看看外面现在是什么颜色','如果暂时提不起兴趣\n就先选一件舒服的小事\n比如换个枕头的位置 或者把灯调暗一点','想发呆就发呆吧\n我给姐姐留了一个不用说话的座位\n在这里歇多久都行']],
+  ['不知道怎么说','想歇会儿','…',['姐姐可以只说一句「我今天有点乱」\n剩下的慢慢来\n我听得懂你愿意告诉我的那一部分','说不出来就先点一颗星吧\n这里有个位置可以放下这会儿的心情\n它暂时没有名字也可以','你甚至可以只发我一个句号\n我会问你想不想有人陪一会儿\n然后等姐姐自己决定']]
+];
+const additionalNotes = {
+  "开心": [
+    "姐姐 今天是谁把你逗得这么开心呀\n等你有空了把经过讲给我听\n连你笑场的地方我也想听",
+    "把今天最想重播的那一秒留给自己\n下次心情灰一点的时候\n可以拿出来想一遍",
+    "开心的时候可以任性一点\n点最喜欢的那杯饮料\n要是喝到好喝的就给我看看",
+    "隔着手机也想跟姐姐击个掌\n哪怕只是今天的风吹得刚刚好\n也值得为它庆祝一下",
+    "要是今天笑得脸都酸了\n那这张纸条就当我递过来的水\n喝一口 我们接着笑"
+  ],
+  "伤心": [
+    "姐姐 想哭的时候就把枕头翻到凉凉的那面\n躺一躺\n等你愿意说了我再听",
+    "今天最难熬的是哪一刻呀\n想讲的话 可以从那里讲起\n不用先把整个故事讲完整",
+    "如果这会儿什么都做不动\n把水杯挪到手边就够了\n我想你等下伸手就能喝到",
+    "有的话一说出口眼眶就热\n那姐姐可以先发给我一个表情\n我会慢一点问你",
+    "我给姐姐留一张可以深夜拆的小纸条\n哪怕后来还是有点难过\n也可以再回来坐一会儿"
+  ],
+  "生气": [
+    "先准你在心里翻一个很大的白眼\n我在旁边把你想吐槽的座位留好了",
+    "如果对方还在发消息\n姐姐可以先把通知静音一会儿\n等自己想回的时候再点开",
+    "最气的那句话可以先写下来\n写在备忘录里\n等会儿再决定要不要发出去",
+    "过来喝一口凉凉的东西\n我想听听刚才是哪个地方让姐姐觉得过分了",
+    "有人把你的认真当成理所当然\n你想把话说清楚很正常\n我可以陪你先把最想说的那句理一理"
+  ],
+  "疲惫": [
+    "姐姐 到家就先把鞋换掉\n今天走了那么远\n现在可以把脚交给拖鞋了",
+    "要是连晚饭吃什么都想不动\n就挑一个最熟悉的\n省下那点力气留给自己",
+    "手机可以先放在充电的地方\n姐姐也挑个舒服的位置\n让我陪你一起歇两分钟",
+    "你今天已经回了很多消息了吧\n这张纸条读完可以直接关掉\n我只想说一声辛苦啦",
+    "还有一件事我想替姐姐划掉\n就是睡前反复回想今天哪里做得不够好\n今天先睡吧"
+  ],
+  "烦躁": [
+    "如果每个声音都挤过来了\n试试先关掉其中一个\n安静一格也算有用",
+    "把过紧的发圈解开\n换件穿着舒服的衣服\n姐姐可以先从最容易改变的地方开始",
+    "有些时候连杯子放歪了都想生气\n那就先去把杯子摆好\n剩下的乱等你愿意了再理",
+    "挑一件现在做起来最轻松的事吧\n开个窗或者敲两下桌子都行\n把注意力交给手上这一下",
+    "消息可以先放在那儿\n姐姐去洗个手\n想象烦躁跟着水一起走掉一点点"
+  ],
+  "想我": [
+    "允许姐姐占用我脑子十分钟\n不过你可能已经偷偷超时了\n我决定再续十分钟",
+    "想我的时候可以随手拍一张你正在看的东西\n下次给我看看\n我想知道那一刻你在哪儿",
+    "我也有说不出来为什么就很想你的时候\n通常是看到好吃的\n下意识想问姐姐要不要尝一口",
+    "借你一张可以折起来带走的拥抱\n等见到我再拆开\n记得顺便把想我多久也说给我听",
+    "如果想我又不想打很多字\n就叫我一声吧\n姐姐叫我的时候 我每次都想答应"
+  ],
+  "无语": [
+    "懂了 姐姐的沉默需要一杯热茶\n茶我先替你晾着\n哪天想讲了再拿这件事下茶",
+    "今天的剧情如果太离谱\n姐姐可以先离场十分钟\n我在这边给你留座",
+    "有些消息读完只想把手机轻轻扣过来\n可以的\n先让桌面看一会儿",
+    "让我代姐姐发出一声很轻的「啊？」\n好啦 今天的回应额度先用到这里",
+    "给你递一个只用眼神交流的位置\n我先点点头\n然后陪你接着沉默"
+  ],
+  "焦虑": [
+    "先找一样摸得到的东西\n杯把也好 椅背也好\n感受一下手底下是什么样的",
+    "把最急的事写成一句话\n下一行只写一个能做的小动作\n写完先给自己一点时间",
+    "姐姐脑子里是不是已经排演到大结局了\n可以先把它翻回今天这一页\n今天能做的留在今天做",
+    "如果看消息会让心跳越来越快\n给自己几分钟合上手机\n再挑一个你愿意打开的对话",
+    "你可以带着一点慌去做眼前的事\n做完回来告诉我哪一步最难\n我想听你是怎么走过去的"
+  ],
+  "委屈": [
+    "那句卡住的「我当时其实很难受」\n姐姐可以在这里先说一遍\n我会等你慢慢说完",
+    "明明很用心却被随口带过去\n那一下我知道会难受\n你愿意的话可以把你做的那部分告诉我",
+    "如果讲着讲着想哭\n姐姐就先停一下喝水\n等会儿从刚才那句接着讲也可以",
+    "谁先开口都可以\n但这次不用姐姐一个人把话找齐\n我会多问一句 你那时候是怎么想的",
+    "有时候最想听的只是「我知道你很难受」\n这句现在先给你\n然后我在这里多陪一会儿"
+  ],
+  "害怕": [
+    "姐姐 可以先选一盏手边的灯打开\n看看周围有什么熟悉的东西\n我陪你把这一小会儿过完",
+    "想找人陪着的时候\n可以发一句「你能跟我聊一会儿吗」\n一句就够了",
+    "只想先站在门口看看也可以\n什么时候准备好了就什么时候往前走\n姐姐自己选",
+    "要是说不清在怕什么\n就先说现在最想要什么\n一盏灯 一个电话 或者安静一会儿",
+    "手心紧紧握着的时候\n试试把手放在柔软的地方\n先让这一分钟过得舒服一点"
+  ],
+  "认真": [
+    "这张是给认真的姐姐送水的\n喝一口再继续\n我就坐旁边安安静静看着",
+    "你专注的时候会把周围的事忘掉一点吧\n这张纸条帮你记得抬头看看窗外\n看完再回来也来得及",
+    "把进度留个记号\n暂停的时候就能安心去休息\n下次从这一行接上",
+    "等姐姐忙完 想听你说今天最费脑子的地方\n我会认真听完\n然后夸你一下",
+    "给姐姐预留一个收工的小仪式\n把桌面腾一点空\n对自己说一句今天到这里"
+  ],
+  "emo": [
+    "今天这首歌如果越听越想叹气\n可以先把耳机摘下来\n我给姐姐留一小会儿安静",
+    "觉得夜里什么都变重了\n就先把灯换成自己最舒服的亮度\n明天再看看那些事",
+    "有个地方想去走走的话就先存下来\n等改天姐姐想出门\n我们再慢慢挑路线",
+    "不知道为什么心里酸酸的时候\n我想给你递一双暖袜子\n先让脚舒服一点",
+    "这张纸条可以只读第一句\n姐姐 辛苦你陪自己过完了今天"
+  ],
+  "孤单": [
+    "要不要挑一张今天拍的照片呀\n等你想分享的时候给我看看\n窗边的云也可以",
+    "回到空房间的时候 先开一盏暖一点的灯\n把包放下来\n允许自己慢慢适应这一会儿的安静",
+    "有时候听到别人下班结伴聊天 会有点羡慕\n姐姐可以悄悄承认自己也想有人陪\n这种愿望很好懂",
+    "想说话的时候可以从「我刚刚在做什么」讲起\n我想听你的普通日子\n尤其是那些不用特地提起的小事",
+    "给今晚的姐姐留半张沙发\n你选靠窗那边也行\n我们挑一个喜欢的节目看",
+    "很久没收到想等的消息时\n先选件自己想做的事吧\n等消息的时间也可以是姐姐自己的",
+    "试试给还没见面的我存一句话\n就写「等下次见面我跟你说」\n有些想分享的心情可以慢慢攒"
+  ],
+  "失眠": [
+    "姐姐 如果又看了一眼几点\n可以把屏幕朝下放一会儿\n这一分钟按你觉着舒服的速度过",
+    "被子一会儿热一会儿冷的话\n先把一只脚伸出来试试\n今天就从找个舒服的姿势开始",
+    "有一件事情一直从脑子里冒头\n就写几个字存在纸上吧\n睡醒以后还能在那里找到它",
+    "试试听一下房间里最远的那个声音\n也许是窗外的风\n听两下 舒服了就闭一会儿眼睛",
+    "现在给姐姐念一个很短的晚安\n窗关好了 灯可以暗一点\n你也可以慢慢把自己放回被窝",
+    "如果今晚想念特别清楚\n就挑一件想跟我一起做的小事\n想完先收起来 等白天再说",
+    "这条送给半夜醒来的姐姐\n翻个身 把枕头摆舒服\n还有一段安静的时间留给你"
+  ],
+  "吃醋": [
+    "姐姐稍微酸了一下也可以直接告诉我\n我想听你最在意的那一段\n先听完再开口",
+    "有时候想问「你当时在想什么」\n那姐姐就问吧\n我可以好好回答那一刻发生了什么",
+    "如果你更想听我说一句「我记得你在等我」\n那这句话我先认真说给你\n姐姐在我心里有位置",
+    "看到那个瞬间觉得胸口酸酸的\n先来我这里坐一下\n愿意的话把最刺眼的那一幕告诉我",
+    "给酸酸的姐姐递一颗软糖\n先吃甜的\n再把那一点小别扭讲给我听",
+    "如果是我漏掉了答应你的事\n姐姐可以提醒我是哪一件\n我会把话说清楚也把事记下来",
+    "你可以只说「今天多陪我一会儿」\n我想听懂姐姐在要什么\n然后跟你商量怎么陪你最舒服"
+  ],
+  "心动": [
+    "如果心动有声响\n我猜你会先笑一下\n然后假装刚才什么都没发生",
+    "我很想知道姐姐是哪一秒开始心里发热的\n可以讲得细一点\n比如对方那时候刚好说了什么",
+    "要是想到那一幕就会反复笑\n可以把今天的日期偷偷记一下\n以后看到还能笑一次",
+    "我喜欢你聊到开心的事时讲话快一点\n有时候连顺序都乱啦\n我还是想听你从头讲",
+    "心动这件事可以慢慢收着\n像把第一次看见的那束光\n留在今天的照片里",
+    "如果是我把姐姐弄得有一点点心动\n那我可以很小声地开心一下吗\n其实我嘴角已经上去了",
+    "给这一秒找一首歌吧\n以后偶然听见\n说不定会想起姐姐今天笑成什么样"
+  ],
+  "想被夸": [
+    "姐姐很会把事情想细\n有时大家还在发愣\n你已经把第一步想出来了",
+    "你认真听别人说话的时候\n会顺手记住一些别人自己都忘了的小事\n这点我一直很喜欢",
+    "今天我想专门夸姐姐敢开口问\n那种「等一下 我想弄明白」的样子\n我觉得很有底气",
+    "姐姐挑自己喜欢的东西时有自己的眼光\n有时我看到一件东西\n会因为认得出是你会选的样子而笑",
+    "你认真解释一件爱做的事时\n我常常会听进原本没注意的那部分\n原来姐姐看世界这么细",
+    "夸姐姐今天照顾自己了\n哪怕只记得吃一顿热饭\n我也想当面给你竖一下大拇指",
+    "姐姐愿意把想被夸说出来这件事也很可爱\n现在请收好今天这一句\n我真心喜欢看你认真的样子"
+  ],
+  "很有成就感": [
+    "终于做到的那一刻 姐姐第一反应是什么\n我要听真实版本\n包括你中途最想放弃的那十分钟",
+    "给今天的成果留一张截图或者一张照片\n以后觉得自己什么都没做成的时候\n可以回来重新认识这一晚",
+    "先把好消息告诉那个见过你最忙的人吧\n我猜你刚开口\n对面就知道你等这句话等了很久",
+    "姐姐可以把这件事写进日记\n顺便记下哪一步是你自己想到办法的\n以后遇到类似的事会想起它",
+    "今晚给自己挑个特别想吃的东西\n这一口是庆祝你终于把事情做成了",
+    "我想和姐姐复盘一件开心的事\n回到刚开始的时候\n告诉那时候的你 后来真的做到了",
+    "这次请姐姐把那句「我做到了」说完整\n我想隔着屏幕认真给你鼓两下掌\n啪 啪"
+  ],
+  "平静": [
+    "试试把这一刻的窗外拍下来\n以后想找个安静的地方时\n可以回到这张照片里待一会儿",
+    "现在适合慢慢喝一杯水\n不赶最后一口\n把杯子放下来时刚好歇一歇",
+    "要是今天过得很顺\n我想听一个最平常的细节\n比如路上遇到的那只狗有没有摇尾巴",
+    "这会儿如果什么都不想做\n就从窗边看点光吧\n姐姐慢慢待着就好",
+    "想和姐姐去一家很安静的店\n各自翻几页书\n偶尔抬头正好对上眼睛",
+    "给这个没什么大事的下午留一点位置\n有时候回头想起\n最舍不得的刚好也是这种时刻",
+    "姐姐可以把明天的第一件事先写下来\n然后安心忘掉它一晚上\n把平静再留久一点"
+  ],
+  "纠结": [
+    "把这两个选项各写一句「我为什么想选它」\n有时认真读一遍自己的理由\n就会听见最在意的那一条",
+    "要是用抛硬币帮自己想\n硬币在半空那秒 希望它落哪面\n可以把那个答案也考虑进去",
+    "先看看最迟什么时候要决定\n如果时间还早\n姐姐可以分一点给吃饭和休息",
+    "想象朋友遇到了同一件事\n你会先问她什么\n也可以用同样的语气问自己",
+    "写下每个选项最可能的一天会怎么过\n把它们想具体一点\n看看姐姐喜欢哪一种普通日子",
+    "纠结到两个选项都看不顺眼的时候\n把门打开出去走几分钟\n给自己换一个想问题的地方",
+    "如果暂时只查得清一件事\n就先查这一件\n等有新消息再回来做决定"
+  ],
+  "自我怀疑": [
+    "先想想刚刚是哪一句话让姐姐开始怀疑自己\n把那句和事实分开写下来\n看一眼就好",
+    "今天困住的那一步可以问个人\n姐姐不用先把问题整理得特别漂亮\n从最不懂的地方开口就行",
+    "我想看你做到一半的样子\n桌面有点乱也可以\n我想知道你的努力具体是什么样",
+    "要是这会儿只想起失误\n再找一个你做对的小细节\n两个都给它留位置",
+    "姐姐可以把任务拆到小得有点好笑\n比如今天只把文件打开\n打开了就有下一步",
+    "翻翻以前的自己留过的消息或笔记\n说不定那时候费半天才懂的东西\n现在你已经会了",
+    "如果今天的反馈来得慢\n先把自己确实完成的地方圈一下\n等有了新消息再慢慢看"
+  ],
+  "失落": [
+    "如果今天原本心里预留了一个好结果\n它没来会有点空\n姐姐可以先把这段空闲留给自己",
+    "你愿意的话 说说你最开始期待的是什么\n我想听听这件事曾经给你的那点开心",
+    "结果刚出来的时候可以先合上消息\n出去买杯热的\n有力气了再看下一步",
+    "有的好事差一点就碰到了\n心里会一直想那一点\n今天可以先缓一缓 明天再想要不要再试",
+    "如果有人随口问姐姐怎么样\n你可以只回一句「有点失落」\n其他的留到想说的时候",
+    "今天可以偷偷给自己买朵花\n在心情一般的日子里也可以放到桌上\n看着它慢慢开",
+    "再难得的一次期待也可以慢慢重新攒起来\n姐姐今天先去睡个好觉\n明天有没有力气再看"
+  ],
+  "想撒娇": [
+    "姐姐可以把「想你」说得慢一点\n我会听完\n还可以再回一句我也是",
+    "如果你只是来讨一句哄\n那我先把声音放得软一点\n姐姐今天已经很乖啦",
+    "把手伸过来一下\n我想用指尖碰一下你的指尖\n然后再给你一个完整的抱抱",
+    "申请让姐姐少操心五分钟\n这五分钟里你可以负责发呆\n我负责问你想吃什么",
+    "把今天最想听的一句话告诉我吧\n我想照着姐姐喜欢的语气说一遍",
+    "假装我已经在你身边\n姐姐可以往我这边靠一点\n我先把旁边的位置腾出来",
+    "如果要我在一分钟里哄你三次\n我可以先叫两次姐姐\n最后一次用一个抱抱交差"
+  ],
+  "想见面": [
+    "下次见面我想先把姐姐的手捂暖\n然后我们再慢慢决定要去哪儿",
+    "等见到姐姐时 可以一起买杯热的带着走\n喝到第一口就让你猜我挑了什么口味",
+    "我想和姐姐留一张随手拍的合照\n以后会记得那天风挺大的\n你笑得也特别好看",
+    "看看今天的天空是什么颜色吧\n等见面时再看一次\n到时候可以一起挑哪天更好看",
+    "如果我们现在正一起走路\n我应该会走慢半步\n想多听姐姐讲一点今天的事",
+    "下次见面前 可以把你最想说的那句先藏起来\n等我站到你面前再说给我听",
+    "我想过见面的第一句话可以讲好多种\n但大概还是会先叫姐姐\n然后站在那儿笑一会儿"
+  ],
+  "空空的": [
+    "今天可以只做一件顺手的小事\n随便整理一角桌面\n看看自己想把什么留在手边",
+    "找个窗边的地方坐一下吧\n看看影子落在哪儿\n给眼睛一点能慢慢看的东西",
+    "如果最近听什么歌都差不多\n那就挑一首以前熟悉的放小声一点\n陪姐姐坐一会儿就行",
+    "先给自己找一个有温度的东西\n刚晒过的外套 或手心里的杯子\n握一会儿",
+    "可以只是去楼下绕一小圈\n今天的发现也许只有一扇亮着的窗\n这就够写一句日记了",
+    "这会儿想不到晚一点做什么\n先看看肚子饿不饿\n姐姐饿了就先顾这一件",
+    "我给今天的姐姐留一个安静的位置\n你什么时候想动一下 就什么时候起身"
+  ],
+  "不知道怎么说": [
+    "讲不清的时候 可以先选个颜色\n试试用那个颜色跟我形容今天\n我来听你慢慢补第二句",
+    "姐姐也可以从「我不想聊的部分是」开始\n把想留给自己的先留着\n再说你愿意说的",
+    "心情如果同时挤着两三件事\n每件只写一个词也行\n先看看哪一个最想被看见",
+    "今天最想重复的一秒和最想跳过的一秒是哪两个\n挑一个讲就够了\n姐姐从你愿意的地方开始",
+    "你可以先借我一个形容词\n比如闷闷的 或者乱乱的\n剩下的等找到了再补",
+    "如果暂时只想在这里发会儿呆\n我已经把椅子往窗边挪好了\n姐姐想说的时候再叫我",
+    "你也可以直接告诉我「我想你先听我讲完」\n我就少插话\n让你慢慢把这一段讲完"
+  ]
+};
+const categories = [
+  ['全部','✧','#efc0c5'],['亮晶晶','✦','#ffd392'],['低落','☾','#c6bef2'],['紧绷','≋','#f2aa9e'],
+  ['想靠近','♡','#f0a9c5'],['想歇会儿','◌','#afd4c8']
+];
+const oldCategories=['亮晶晶','低落','紧绷','想歇会儿','紧绷','想靠近','想歇会儿','紧绷','低落','紧绷','亮晶晶','低落'];
+const oldIcons=['✧','☁','ϟ','☽','≋','♡','…','≈','◈','◔','✷','☾'];
+const moods=originalMoods.map(([label,,, ,notes],id)=>({id,label,group:oldCategories[id],icon:oldIcons[id],notes}))
+  .concat(extras.map(([label,group,icon,notes],index)=>({id:index+originalMoods.length,label,group,icon,notes})));
+for(const mood of moods)mood.notes.push(...additionalNotes[mood.label]);
+const $ = id => document.getElementById(id);
+const el = (tag,text,className) => {
+  const node=document.createElement(tag);
+  if(text!=null)node.textContent=text;
+  if(className)node.className=className;
+  return node;
+};
+const button = (text,handler,className='ghost') => {
+  const node=el('button',text,className);
+  node.type='button';
+  node.addEventListener('click',handler);
+  return node;
+};
+const load = (key,fallback) => {try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const list = key => {const result=load(key,[]);return Array.isArray(result)?result:[]};
+const favKey='sister-mood-favorites';
+const journalKey='sister-mood-v2-journal';
+const starsKey='sister-mood-v2-stars';
+let favorites=list(favKey).filter(item=>item&&typeof item.text==='string'&&typeof item.id==='string');
+let journal=list(journalKey).filter(item=>item&&typeof item.text==='string'&&moods[item.mood]&&Number.isFinite(item.date));
+let stars=Math.max(0,Number(load(starsKey,0))||0);
+let group='全部';
+let currentMood=0;
+let toastTimer;
+let unlockSound=false;
+let breathTimer;
+let panelKind='';
+let previousFocus;
+const noteCycles=new Map();
+function nextNoteIndex(mood){
+  let cycle=noteCycles.get(mood.id);
+  if(!cycle?.remaining.length){
+    const previous=cycle?.last;
+    const remaining=mood.notes.map((_,index)=>index);
+    for(let i=remaining.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [remaining[i],remaining[j]]=[remaining[j],remaining[i]];
+    }
+    const lastIndex=remaining.length-1;
+    if(lastIndex>0&&remaining[lastIndex]===previous){
+      const i=Math.floor(Math.random()*lastIndex);
+      [remaining[i],remaining[lastIndex]]=[remaining[lastIndex],remaining[i]];
+    }
+    cycle={remaining,last:previous};
+    noteCycles.set(mood.id,cycle);
+  }
+  cycle.last=cycle.remaining.pop();
+  return cycle.last;
+}
+const dialog=$('modal');
+const welcome=$('welcomeAudio');
+const selection=$('selectionAudio');
+
+function notify(message){
+  (dialog.open?dialog:document.body).append($('toast'));
+  $('toast').textContent=message;
+  $('toast').hidden=false;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>$('toast').hidden=true,2900);
+}
+function persist(key,value){
+  try{localStorage.setItem(key,JSON.stringify(value));return true}
+  catch{return false}
+}
+function saveMessage(key,value,message){
+  notify(persist(key,value)?message:'浏览器无法保存  本次打开期间仍可查看');
+}
+function refreshCount(){$('saved-count').textContent=favorites.length}
+function renderMoods(){
+  const filters=categories.map(([name])=>{
+    const node=button(name,()=>{
+      group=name;
+      renderMoods();
+      [...$('filters').children].find(filter=>filter.textContent===name)?.focus();
+    },'pill');
+    node.setAttribute('aria-pressed',name===group);
+    return node;
+  });
+  $('filters').replaceChildren(...filters);
+  $('mood-grid').replaceChildren(...moods.filter(mood=>group==='全部'||mood.group===group).map(mood=>{
+    const node=button('',()=>draw(mood.id),'mood');
+    node.style.setProperty('--tint',categories.find(([name])=>name===mood.group)[2]);
+    const icon=el('span',mood.icon,'mood-icon');
+    icon.setAttribute('aria-hidden','true');
+    node.append(icon,el('b',mood.label));
+    return node;
+  }));
+}
+function showPanel(kind,title,kicker){
+  if(panelKind==='breath')clearTimeout(breathTimer);
+  panelKind=kind;
+  const content=$('modal-inner');
+  const heading=el('h2',title);
+  heading.id='modal-title';
+  content.className='modal-inner';
+  content.replaceChildren(el('p',kicker,'modal-head'),heading);
+  if(!dialog.open){
+    previousFocus=document.activeElement;
+    dialog.showModal();
+    document.body.style.overflow='hidden';
+  }
+  dialog.scrollTop=0;
+  $('close').focus();
+  return content;
+}
+$('close').onclick=()=>dialog.close();
+dialog.addEventListener('close',()=>{
+  clearTimeout(breathTimer);
+  panelKind='';
+  document.body.style.overflow='';
+  $('toast').hidden=true;
+  document.body.append($('toast'));
+  previousFocus?.focus();
+});
+dialog.addEventListener('click',event=>{
+  if(event.target!==dialog)return;
+  const bounds=dialog.getBoundingClientRect();
+  if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)dialog.close();
+});
+function play(audio){
+  if(!unlockSound)return;
+  for(const clip of [welcome,selection])clip.pause();
+  audio.currentTime=0;
+  audio.play().catch(()=>{if(unlockSound&&audio.paused&&audio.error)notify('这段音频暂时无法播放')});
+}
+$('sound').onclick=()=>{
+  unlockSound=!unlockSound;
+  $('sound').setAttribute('aria-pressed',unlockSound);
+  $('sound').textContent=unlockSound?'声音开':'声音关';
+  if(unlockSound)play(welcome);
+  else for(const clip of [welcome,selection])clip.pause();
+};
+function draw(id){
+  const mood=moods[id];
+  currentMood=id;
+  const index=nextNoteIndex(mood);
+  const note={id:id+'-'+index,mood:mood.label,text:mood.notes[index]};
+  play(selection);
+  const inner=showPanel('note',mood.label+'时拆开','给姐姐的小纸条');
+  const save=button('',()=>{
+    const had=favorites.some(item=>item.id===note.id);
+    favorites=had?favorites.filter(item=>item.id!==note.id):[...favorites,note];
+    refreshCount();
+    updateSave();
+    saveMessage(favKey,favorites,had?'已取消收藏':'这张小纸条收好了');
+  });
+  function updateSave(){
+    const kept=favorites.some(item=>item.id===note.id);
+    save.textContent=kept?'♥ 已收藏':'♡ 收藏纸条';
+    save.setAttribute('aria-pressed',kept);
+  }
+  updateSave();
+  const actions=el('div',null,'modal-actions');
+  const another=button('再拆一张',()=>{draw(id);$('another-note').focus()},'action');
+  another.id='another-note';
+  actions.append(another,save,button('记下心情',showJournal));
+  inner.append(el('div',note.text,'letter'),actions);
+}
+$('random').onclick=()=>{
+  const choices=moods.filter(mood=>group==='全部'||mood.group===group);
+  draw(choices[Math.floor(Math.random()*choices.length)].id);
+};
+$('saved').onclick=()=>{
+  const inner=showPanel('saved','收藏的小纸条','给姐姐留下的温柔');
+  inner.append(el('p',favorites.length?'收藏留在当前浏览器里':'还没有收藏  遇到喜欢的纸条就把它留下吧','muted'));
+  const stack=el('div',null,'stack');
+  for(const note of [...favorites].reverse()){
+    const card=el('article',null,'entry');
+    card.append(el('b',note.mood+'时拆开'),el('p',note.text),button('取消收藏',()=>{
+      favorites=favorites.filter(item=>item.id!==note.id);
+      refreshCount();
+      saveMessage(favKey,favorites,'已取消收藏');
+      $('saved').click();
+    }));
+    stack.append(card);
+  }
+  inner.append(stack);
+};
+$('hug').onclick=()=>{
+  const inner=showPanel('hug','给姐姐一个抱抱','抱抱');
+  const exercise=el('div',null,'exercise');
+  const messages=['抱住啦  肩膀可以放松一点了','这个抱抱可以比刚才久一点','再轻轻抱一次  这次让姐姐先松手','姐姐想抱多久都行'];
+  let count=0;
+  const message=el('p','点一下爱心  我就过来抱抱你','muted');
+  message.setAttribute('aria-live','polite');
+  const orb=button('♡',()=>{
+    orb.classList.remove('pop');
+    void orb.offsetWidth;
+    orb.classList.add('pop');
+    message.textContent=messages[count++%messages.length];
+  },'hug-orb');
+  orb.setAttribute('aria-label','抱一下');
+  exercise.append(orb,message);
+  inner.append(exercise);
+};
+$('breathe').onclick=()=>{
+  const inner=showPanel('breath','一起慢慢呼吸','安静一分钟');
+  const exercise=el('div',null,'exercise');
+  const track=el('div',null,'breath-track');
+  const halo=el('div','准备好了再开始','halo');
+  halo.setAttribute('aria-hidden','true');
+  track.append(halo);
+  const progress=el('p','一共三轮  可以随时停下','muted');
+  progress.setAttribute('aria-live','polite');
+  const actions=el('div',null,'modal-actions');
+  let active=false;
+  const start=button('开始',()=>{
+    if(active){stop('休息一下','已经暂停  想继续时可以再来');return}
+    active=true;
+    start.textContent='停止';
+    step(0);
+  },'action');
+  function stop(label,message){
+    clearTimeout(breathTimer);
+    active=false;
+    track.dataset.phase='';
+    halo.textContent=label;
+    progress.textContent=message;
+    start.textContent='再做一轮';
+  }
+  function step(index){
+    if(!dialog.open||panelKind!=='breath')return;
+    if(index===6){stop('完成啦','三轮呼吸结束  在这里多坐一会儿也可以');return}
+    const inhale=index%2===0;
+    track.dataset.phase=inhale?'in':'out';
+    halo.textContent=inhale?'慢慢吸气':'慢慢呼气';
+    progress.textContent='第 '+(Math.floor(index/2)+1)+' / 3 轮 · '+halo.textContent+(inhale?' 4 秒':' 6 秒');
+    breathTimer=setTimeout(()=>step(index+1),inhale?4000:6000);
+  }
+  actions.append(start);
+  exercise.append(track,progress,actions);
+  inner.append(exercise);
+};
+$('release').onclick=()=>{
+  const inner=showPanel('release','放下一件烦恼','只说给自己听');
+  const field=el('label',null,'field');
+  const input=el('textarea',null,'area');
+  input.placeholder='今天心里放不下的是……';
+  input.maxLength=600;
+  field.append(el('span','想放下的话'),input);
+  const status=el('p','这段文字会随窗口关闭清空','muted');
+  status.setAttribute('aria-live','polite');
+  const letGo=button('把它放走',()=>{
+    if(!input.value.trim()){input.focus();return}
+    const draft=input.value;
+    input.value='';
+    letGo.disabled=true;
+    const departing=el('p',draft,'letter released');
+    departing.setAttribute('aria-hidden','true');
+    field.hidden=true;
+    field.after(departing);
+    setTimeout(()=>{
+      departing.remove();
+      field.hidden=false;
+      status.textContent='这件事先放在这里  你可以歇一会儿了';
+    },750);
+  },'action');
+  input.addEventListener('input',()=>{letGo.disabled=!input.value.trim()});
+  letGo.disabled=true;
+  inner.append(field,letGo,status);
+};
+function showJournal(){
+  const inner=showPanel('journal','心情日记','写给以后的姐姐');
+  const form=el('form');
+  const selector=el('select');
+  for(const mood of moods){
+    const option=el('option',mood.label);
+    option.value=mood.id;
+    selector.append(option);
+  }
+  selector.value=currentMood;
+  const level=el('input');
+  level.type='range';
+  level.min=1;
+  level.max=5;
+  level.value=3;
+  const levelLabel=el('span','感受的强度  3 / 5');
+  level.oninput=()=>{levelLabel.textContent='感受的强度  '+level.value+' / 5'};
+  const input=el('textarea',null,'area');
+  input.placeholder='今天想记下些什么';
+  input.maxLength=600;
+  function field(label,control){
+    const item=el('label',null,'field');
+    item.append(typeof label==='string'?el('span',label):label,control);
+    return item;
+  }
+  const save=el('button','保存心情','action');
+  save.type='submit';
+  form.append(field('此刻的心情',selector),field(levelLabel,level),field('给自己留句话（选填）',input),save);
+  const history=el('div',null,'stack');
+  const localNote=el('p','日记留在当前浏览器里','muted');
+  const renderHistory=()=>{
+    history.replaceChildren();
+    if(!journal.length)history.append(el('p','还没有心情记录','muted'));
+    for(const entry of journal){
+      const card=el('article',null,'entry');
+      const time=el('time',new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'short'}).format(entry.date));
+      time.dateTime=new Date(entry.date).toISOString();
+      card.append(el('b',moods[entry.mood].label+' · '+entry.level+' / 5'),time);
+      if(entry.text)card.append(el('p',entry.text));
+      card.append(button('删除这条',event=>{
+        const targeted=event.currentTarget;
+        const confirm=button('确认删除',()=>{
+          journal=journal.filter(item=>item!==entry);
+          renderHistory();
+          save.focus();
+          saveMessage(journalKey,journal,'已删除这条记录');
+        });
+        const cancel=button('保留',()=>{confirm.replaceWith(targeted);cancel.remove();targeted.focus()});
+        targeted.replaceWith(confirm,cancel);
+        cancel.focus();
+      }));
+      history.append(card);
+    }
+  };
+  form.onsubmit=event=>{
+    event.preventDefault();
+    currentMood=Number(selector.value);
+    journal.unshift({date:Date.now(),mood:currentMood,level:Number(level.value),text:input.value.trim()});
+    input.value='';
+    renderHistory();
+    saveMessage(journalKey,journal,'今天的心情记好了');
+  };
+  renderHistory();
+  inner.append(localNote,form,el('h3','最近的心情','subhead'),history);
+}
+$('journal').onclick=showJournal;
+renderMoods();
+refreshCount();
+</script>
+<script>
+const canvas=$('sky');
+const ctx=canvas.getContext('2d');
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const starMessages=['留一颗给今天努力过的你','这一颗 留给想见面的时候','这颗星替我跟姐姐说晚安','偷偷给今天的姐姐一点好运','这点光给你  想发呆的时候拿出来看'];
+let litAt=0;
+let elapsed=0;
+let frame=0;
+let visible=true;
+let seed=381;
+const noise=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296};
+const skyDust=Array.from({length:195},()=>[noise()*2-1,noise()*2-1,noise(),noise()]);
+const coreDust=Array.from({length:810},()=>[noise()*2-1,noise()*2-1,noise(),noise()]);
+const rings=[
+  {a:1.53,b:.45,tilt:-.33,color:'231,176,146',phase:.1},
+  {a:1.74,b:.66,tilt:-.55,color:'221,159,167',phase:1.6},
+  {a:1.93,b:.53,tilt:.37,color:'245,196,164',phase:3.4}
+];
+const glints=[[-1.57,-.32,9],[1.46,-.78,10],[1.64,.28,5],[-.83,.97,5],[.72,-1.38,6],[-.38,-1.46,4],[1.43,.95,5]];
+function paintSky(time){
+  if(!ctx||!canvas.width||!canvas.height)return;
+  const w=canvas.width,h=canvas.height;
+  const r=Math.min(w,h)*.258;
+  const x=w*.5,y=h*.49;
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.clearRect(0,0,w,h);
+  ctx.translate(x,y);
+  const glow=ctx.createRadialGradient(0,0,r*.22,0,0,r*2.2);
+  glow.addColorStop(0,'rgba(225,137,153,.42)');
+  glow.addColorStop(.45,'rgba(181,81,120,.18)');
+  glow.addColorStop(1,'rgba(123,61,117,0)');
+  ctx.fillStyle=glow;
+  ctx.fillRect(-x,-y,w,h);
+  for(const [sx,sy,size,phase] of skyDust){
+    const alpha=(.21+size*.55)*(.87+.13*Math.sin(time*.0015+phase*22));
+    ctx.fillStyle='rgba(255,213,184,'+alpha+')';
+    ctx.beginPath();
+    ctx.arc(sx*w*.49,sy*h*.49,(.07+size**3)*r*.012,0,Math.PI*2);
+    ctx.fill();
+  }
+  function ringPath(ring,front){
+    ctx.beginPath();
+    ctx.ellipse(0,0,r*ring.a,r*ring.b,ring.tilt,front?0:Math.PI,front?Math.PI:Math.PI*2);
+    ctx.strokeStyle='rgba('+ring.color+','+(front?.32:.17)+')';
+    ctx.lineWidth=r*.006;
+    ctx.stroke();
+  }
+  for(const ring of rings)ringPath(ring,false);
+  ctx.beginPath();ctx.arc(0,0,r,0,2*Math.PI);
+  const sphere=ctx.createRadialGradient(-r*.42,-r*.5,r*.015,r*.28,r*.22,r*1.3);
+  sphere.addColorStop(0,'#e8ae9c');sphere.addColorStop(.28,'#a96b80');
+  sphere.addColorStop(.55,'#6c425e');sphere.addColorStop(.80,'#36243d');sphere.addColorStop(1,'#211926');
+  ctx.fillStyle=sphere;ctx.fill();
+  ctx.strokeStyle='#f4bcad7d';ctx.lineWidth=r*.008;ctx.stroke();
+  ctx.save();ctx.clip();
+  for(const [sx,sy,size,phase] of coreDust){
+    if(sx*sx+sy*sy>1)continue;
+    const cloud=(Math.sin(sx*8+sy*10+Math.sin(sy*8)*1.55)+1)*.5;
+    const alpha=(.045+cloud*.29)*size;
+    ctx.fillStyle=phase>.17?'rgba(255,208,180,'+alpha+')':'rgba(22,13,35,'+alpha+')';
+    ctx.fillRect(r*sx,r*sy,r*(.005+size**3*.012),r*(.006+size**3*.014));
+  }
+  ctx.lineWidth=r*.007;
+  for(let line=0;line<6;line++){
+    ctx.beginPath();
+    ctx.moveTo(-r,r*(.42+line*.069));
+    ctx.bezierCurveTo(-r*.45,-r*(.25-line*.06),r*.3,-r*(.13-line*.077),r,-r*(.44-line*.065));
+    ctx.strokeStyle='rgba(255,182,178,'+(.032+line*.007)+')';
+    ctx.stroke();
+  }
+  ctx.restore();
+  ctx.save();
+  ctx.translate(0,r*.025);
+  ctx.strokeStyle='#ffd9c4b2';ctx.lineWidth=r*.008;
+  ctx.shadowColor='#ffd1bd';ctx.shadowBlur=r*.12;
+  ctx.beginPath();
+  ctx.moveTo(0,r*.42);
+  ctx.bezierCurveTo(-r*.77,-r*.02,-r*.52,-r*.55,-r*.17,-r*.36);
+  ctx.quadraticCurveTo(-r*.06,-r*.30,0,-r*.19);
+  ctx.quadraticCurveTo(r*.06,-r*.30,r*.17,-r*.36);
+  ctx.bezierCurveTo(r*.52,-r*.55,r*.77,-r*.02,0,r*.42);
+  ctx.stroke();
+  ctx.restore();
+  for(const ring of rings)ringPath(ring,true);
+  function spark(px,py,s,alpha){
+    ctx.fillStyle='rgba(255,218,181,'+alpha+')';
+    ctx.beginPath();
+    ctx.moveTo(px-s,py);ctx.quadraticCurveTo(px,py-s*.21,px,py-s*1.25);
+    ctx.quadraticCurveTo(px+s*.21,py,px+s,py);
+    ctx.quadraticCurveTo(px,py+s*.21,px,py+s*1.25);
+    ctx.quadraticCurveTo(px-s*.21,py,px-s,py);ctx.fill();
+  }
+  for(const [i,[sx,sy,size]] of glints.entries()){
+    spark(sx*r,sy*r,size*r/102,.67+Math.sin(time*.0017+i*.82)*.24);
+  }
+  for(const ring of rings){
+    const angle=ring.phase+time*.00026;
+    const a=ring.a*r*Math.cos(angle),b=ring.b*r*Math.sin(angle);
+    spark(a*Math.cos(ring.tilt)-b*Math.sin(ring.tilt),a*Math.sin(ring.tilt)+b*Math.cos(ring.tilt),r*.035,.95);
+  }
+  for(let i=0;i<Math.min(stars,14);i++){
+    const angle=2.4*i+.08, distance=r*(1.15+(i%5)*.15);
+    spark(Math.cos(angle)*distance,Math.sin(angle)*distance,r*.034,.79);
+  }
+  if(litAt&&time-litAt<1050&&!motion.matches){
+    const amount=Math.max(0,(time-litAt)/1050);
+    for(let i=0;i<18;i++){
+      const angle=i*Math.PI/9+.4;
+      const distance=r*(.4+amount*(.95+(i%3)*.22));
+      spark(Math.cos(angle)*distance,Math.sin(angle)*distance,r*(.031+(i%3)*.012),1-amount);
+    }
+  }
+}
+function loop(now){
+  frame=0;
+  elapsed=now;
+  paintSky(now);
+  if(!motion.matches&&visible&&!document.hidden)frame=requestAnimationFrame(loop);
+}
+function updateAnimation(){
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;
+  if(!motion.matches&&visible&&!document.hidden)frame=requestAnimationFrame(loop);
+  else paintSky(elapsed);
+}
+function measure(){
+  const density=Math.min(window.devicePixelRatio||1,2);
+  const bounds=canvas.getBoundingClientRect();
+  canvas.width=Math.round(bounds.width*density);
+  canvas.height=Math.round(bounds.height*density);
+  paintSky(elapsed);
+}
+$('light').onclick=()=>{
+  stars++;
+  litAt=performance.now();
+  if(!persist(starsKey,stars))notify('浏览器无法保存  这颗星会亮到这次离开');
+  $('star-caption').textContent=starMessages[(stars-1)%starMessages.length]+' · '+stars+' 颗';
+  paintSky(elapsed);
+};
+if(stars)$('star-caption').textContent='已经为姐姐亮了 '+stars+' 颗星';
+new ResizeObserver(measure).observe(canvas);
+new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;updateAnimation()}).observe(canvas);
+document.addEventListener('visibilitychange',updateAnimation);
+motion.addEventListener('change',updateAnimation);
+measure();
+updateAnimation();
+
+</script>
+</body>
+</html>
